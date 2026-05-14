@@ -10,7 +10,7 @@ from ui.theme import COLORS, FONT_BODY, FONT_SMALL
 import database as db
 
 ctk.set_appearance_mode("dark")
-ctk.set_default_color_theme("blue")
+ctk.set_default_color_theme("green")
 
 
 class Sidebar(ctk.CTkFrame):
@@ -29,15 +29,28 @@ class Sidebar(ctk.CTkFrame):
         self._build()
 
     def _build(self):
-        # Logo
+        # Logo con icono de hoja/rayo
+        logo_frame = ctk.CTkFrame(self, fg_color="transparent")
+        logo_frame.pack(pady=(32, 8), padx=16, fill="x")
         ctk.CTkLabel(
-            self, text="⚡ CRM\nEnergía",
-            font=("Segoe UI", 18, "bold"),
+            logo_frame, text="🌿",
+            font=("Segoe UI", 32),
             text_color=COLORS["secondary"],
-            justify="center",
-        ).pack(pady=(28, 20))
+        ).pack()
+        ctk.CTkLabel(
+            logo_frame, text="CRM Energía",
+            font=("Segoe UI", 15, "bold"),
+            text_color=COLORS["text_main"],
+        ).pack()
+        ctk.CTkLabel(
+            logo_frame, text="Asesoría Energética",
+            font=FONT_SMALL,
+            text_color=COLORS["text_muted"],
+        ).pack()
 
-        ctk.CTkFrame(self, height=1, fg_color=COLORS["border"]).pack(fill="x", padx=16, pady=(0, 16))
+        ctk.CTkFrame(self, height=1, fg_color=COLORS["border"]).pack(
+            fill="x", padx=20, pady=(16, 14)
+        )
 
         for label, key in self.ITEMS:
             btn = ctk.CTkButton(
@@ -48,16 +61,19 @@ class Sidebar(ctk.CTkFrame):
                 anchor="w",
                 font=FONT_BODY,
                 corner_radius=8,
+                height=40,
                 command=lambda k=key: self._select(k),
             )
-            btn.pack(fill="x", padx=12, pady=3)
+            btn.pack(fill="x", padx=12, pady=2)
             self._buttons[key] = btn
 
-        # Footer versión
+        ctk.CTkFrame(self, height=1, fg_color=COLORS["border"]).pack(
+            fill="x", padx=20, pady=(14, 0), side="bottom"
+        )
         ctk.CTkLabel(
-            self, text="v1.0 · Asesoría Energética",
+            self, text="v1.0",
             font=FONT_SMALL, text_color=COLORS["text_muted"]
-        ).pack(side="bottom", pady=14)
+        ).pack(side="bottom", pady=(6, 14))
 
     def _select(self, key):
         if self._active:

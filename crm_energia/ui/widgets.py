@@ -59,17 +59,23 @@ class StatCard(ctk.CTkFrame):
         super().__init__(
             parent,
             fg_color=COLORS["bg_card"],
-            corner_radius=12,
+            corner_radius=14,
             border_width=1,
             border_color=color or COLORS["border"],
             **kw,
         )
         self._color = color or COLORS["secondary"]
+        # Franja de color superior
+        ctk.CTkFrame(self, height=3, fg_color=self._color,
+                     corner_radius=0).pack(fill="x")
         ctk.CTkLabel(self, text=title, font=FONT_SMALL,
-                     text_color=COLORS["text_muted"]).pack(pady=(12, 0), padx=14, anchor="w")
-        self._val_label = ctk.CTkLabel(self, text=str(value), font=("Segoe UI", 28, "bold"),
-                                       text_color=self._color)
-        self._val_label.pack(pady=(0, 12), padx=14, anchor="w")
+                     text_color=COLORS["text_muted"]).pack(pady=(14, 2), padx=16, anchor="w")
+        self._val_label = ctk.CTkLabel(
+            self, text=str(value),
+            font=("Segoe UI", 30, "bold"),
+            text_color=self._color,
+        )
+        self._val_label.pack(pady=(0, 16), padx=16, anchor="w")
 
     def update_value(self, value):
         self._val_label.configure(text=str(value))
